@@ -54,7 +54,7 @@ function Layout({ children }: { children: React.ReactNode }) {
               className="text-3xl tracking-tight text-foreground"
               style={{ fontFamily: "'Instrument Serif', serif" }}
             >
-              Velorah<sup className="text-xs">®</sup>
+              Saud
             </NavLink>
           </div>
 
