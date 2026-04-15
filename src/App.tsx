@@ -24,6 +24,8 @@ const navItems = [
 ]
 
 function Layout({ children }: { children: React.ReactNode }) {
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+
   return (
     <main className="relative min-h-screen overflow-hidden bg-background text-foreground">
       <video
@@ -37,14 +39,24 @@ function Layout({ children }: { children: React.ReactNode }) {
       </video>
 
       <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-7xl flex-col">
-        <header className="relative z-10 flex flex-row items-center justify-between px-8 py-6">
-          <NavLink
-            to="/"
-            className="text-3xl tracking-tight text-foreground"
-            style={{ fontFamily: "'Instrument Serif', serif" }}
-          >
-            Velorah<sup className="text-xs">®</sup>
-          </NavLink>
+        <header className="relative z-10 flex flex-row items-center justify-between px-4 py-6 md:px-8">
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              aria-label="Open navigation menu"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className="liquid-glass inline-flex h-10 w-10 items-center justify-center rounded-full text-xl text-foreground md:hidden"
+            >
+              ⋮
+            </button>
+            <NavLink
+              to="/"
+              className="text-3xl tracking-tight text-foreground"
+              style={{ fontFamily: "'Instrument Serif', serif" }}
+            >
+              Velorah<sup className="text-xs">®</sup>
+            </NavLink>
+          </div>
 
           <nav className="hidden items-center gap-8 md:flex">
             {navItems.map((item) => (
@@ -66,13 +78,36 @@ function Layout({ children }: { children: React.ReactNode }) {
 
           <Button
             asChild
-            className="liquid-glass rounded-full px-6 py-2.5 text-sm text-foreground hover:scale-[1.03]"
+            className="liquid-glass rounded-full px-4 py-2 text-xs text-foreground hover:scale-[1.03] sm:px-6 sm:py-2.5 sm:text-sm"
           >
             <a href="https://github.com/saud-26" target="_blank" rel="noreferrer">
               GitHub Profile
             </a>
           </Button>
         </header>
+
+        {mobileMenuOpen && (
+          <div className="relative z-10 px-4 pb-2 md:hidden">
+            <nav className="liquid-glass flex flex-col rounded-2xl p-3">
+              {navItems.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={({ isActive }) =>
+                    `rounded-xl px-3 py-2 text-sm transition-colors ${
+                      isActive
+                        ? 'text-foreground'
+                        : 'text-muted-foreground hover:text-foreground'
+                    }`
+                  }
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+            </nav>
+          </div>
+        )}
 
         {children}
       </div>
